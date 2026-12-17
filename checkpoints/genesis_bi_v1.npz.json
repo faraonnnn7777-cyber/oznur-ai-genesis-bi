@@ -1,0 +1,58 @@
+{
+  "steps": 1000,
+  "vocab_size": 426,
+  "parameters": 907648,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 1.5784,
+      "val_loss": 5.0098
+    },
+    {
+      "step": 200,
+      "train_loss": 0.0612,
+      "val_loss": 5.5375
+    },
+    {
+      "step": 300,
+      "train_loss": 0.0187,
+      "val_loss": 5.8349
+    },
+    {
+      "step": 400,
+      "train_loss": 0.011,
+      "val_loss": 6.0673
+    },
+    {
+      "step": 500,
+      "train_loss": 0.0074,
+      "val_loss": 6.2257
+    },
+    {
+      "step": 600,
+      "train_loss": 0.0052,
+      "val_loss": 6.3433
+    },
+    {
+      "step": 700,
+      "train_loss": 0.0352,
+      "val_loss": 6.4745
+    },
+    {
+      "step": 800,
+      "train_loss": 0.0032,
+      "val_loss": 6.5883
+    },
+    {
+      "step": 900,
+      "train_loss": 0.0025,
+      "val_loss": 6.7008
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.0263,
+      "val_loss": 6.7987
+    }
+  ],
+  "note": "Deneysel; veri cok kucuk, genel model degil."
+}
