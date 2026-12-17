@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>Öznur_ai</title>
+<style>
+:root{--bg:#0b0d10;--panel:#111418;--panel2:#171b21;--line:#242a33;--text:#eef1f5;--muted:#8b95a5;--acc:#2ce0c2;--blue:#5b8cff;--red:#ff6d7d;--green:#48d597;--amber:#ffc266}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100dvh}
+header{position:sticky;top:0;z-index:5;background:rgba(11,13,16,.94);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(8px)}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--blue));display:grid;place-items:center;color:#04110f;font-weight:900}
+h1{font-size:15px;margin:0}
+.sub{font-size:10px;color:var(--muted)}
+.badge{margin-left:auto;font-size:10px;border:1px solid var(--line);padding:5px 8px;border-radius:999px;color:var(--muted)}
+.badge.on{color:var(--green);border-color:rgba(72,213,151,.4)}
+.badge.off{color:var(--red);border-color:rgba(255,109,125,.4)}
+nav{display:flex;gap:6px;padding:10px 12px 0;max-width:900px;margin:auto;overflow:auto}
+nav button{border:1px solid var(--line);background:#0e1218;color:var(--muted);padding:8px 12px;border-radius:999px;font:600 12px inherit;white-space:nowrap}
+nav button.active{color:var(--blue);border-color:rgba(91,140,255,.45);background:rgba(91,140,255,.08)}
+main{max-width:900px;margin:auto;padding:12px}
+section{display:none}section.active{display:block}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#0a0f15;border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase}
+.stat b{display:block;color:var(--acc);font:16px ui-monospace,monospace;margin-top:3px;overflow-wrap:anywhere}
+label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;margin:8px 0 5px}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;background:#080e15;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:52px}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--blue),#a77bff);color:#fff}
+.btn.alt{background:#18202a;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:260px;max-height:56dvh;overflow:auto;padding:6px 2px}
+.msg{max-width:92%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:#1b2028;border:1px solid #2a323d}
+.msg.ai{align-self:flex-start;background:#0d141b;border:1px solid var(--line)}
+.meta{color:var(--muted);font-size:10px;margin-top:5px}
+pre{background:#070a0e;border:1px solid var(--line);border-radius:10px;padding:11px;overflow:auto;font:11px/1.5 ui-monospace,monospace;color:#cfe4fa;white-space:pre-wrap;word-break:break-word;max-height:360px}
+.list .item{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid rgba(36,42,51,.65);font-size:12px}
+.list .item:last-child{border:0}
+.ok{color:var(--green)}.no{color:var(--red)}.warn{color:var(--amber)}
+.hint{color:var(--muted);font-size:10.5px;margin-top:6px;line-height:1.45}
+.hidden{display:none}
+</style>
+<header><div class="logo">Ö</div><div><h1>Öznur_ai</h1><div class="sub">GENESIS-BI · yerel yönetim</div></div><span class="badge" id="st">KONTROL</span></header>
+<nav><button data-t="chat" class="active">Sohbet</button><button data-t="titan">TITAN</button><button data-t="admin">Admin</button><button data-t="settings">Ayarlar</button></nav>
+<main>
+<section id="chat" class="active"><div class="card"><div class="chat" id="msgs"><div class="msg ai">Merhaba. Bu arayüz telefondaki GENESIS-BI checkpoint'ine bağlanır. Model deneyseldir; anlamsız çıktı verebilir.</div></div>
+<label for="prompt">Mesaj</label><textarea id="prompt" placeholder="Bir başlangıç metni yaz…"></textarea>
+<div class="row"><button class="btn" id="send">Gönder</button><button class="btn alt" id="clear">Temizle</button></div><div class="hint">Model soru cevaplamaz; verilen metni sürdürür. Çıktı 527 train tokenı nedeniyle bozuk olabilir.</div></div></section>
+<section id="titan"><div class="card"><div class="row"><b>TITAN Native LLM</b><span class="badge" id="tbadge">KONTROL</span></div><div class="grid" style="margin-top:10px">
+<div class="stat"><small>Parametre</small><b id="tparam">—</b></div><div class="stat"><small>Adım</small><b id="tstep">—</b></div><div class="stat"><small>Vocab</small><b id="tvocab">—</b></div><div class="stat"><small>Bağlam</small><b id="tctx">—</b></div></div>
+<div id="thist" class="list" style="margin-top:10px"></div></div>
+<div class="card"><label for="tprompt">Yerel modelden üretim</label><input id="tprompt" value="yapay zeka"><div class="row"><button class="btn" id="tgen">Üret</button></div><pre id="tout">Çıktı bekleniyor…</pre></div></section>
+<section id="admin"><div id="login"><div class="card"><b>Yönetici Girişi</b><p class="hint">Token, sunucudaki <code>OZNUR_ADMIN_TOKEN</code> veya <code>.admin_token</code> dosyasındadır. Terminalde yazdırılır.</p><label for="token">Yönetici tokeni</label><input id="token" type="password" autocomplete="current-password"><div class="row"><button class="btn" id="loginBtn">Giriş Yap</button></div><div class="hint no" id="lerr"></div></div></div>
+<div id="panel" class="hidden"><div class="card"><div class="grid"><div class="stat"><small>Çalışma</small><b id="duptime">—</b></div><div class="stat"><small>Motor</small><b id="dengines">—</b></div><div class="stat"><small>Checkpoint</small><b id="dckpt">—</b></div><div class="stat"><small>Adım</small><b id="dstep">—</b></div></div></div>
+<div class="card"><div class="row"><b>Denetim Kayıtları</b><button class="btn alt" id="refresh">Yenile</button></div><div class="list" id="logs"></div></div>
+<div class="card"><b>Sistem</b><pre id="system">Yükleniyor…</pre></div></div></section>
+<section id="settings"><div class="card"><b>Bağlantı</b><p class="hint">Arayüz aynı sunucudan açıldıysa boş bırak. GitHub Pages gibi statik yayında backend adresini yaz.</p><label for="api">API adresi</label><input id="api" placeholder="https://ornek.example"><div class="row"><button class="btn" id="saveApi">Kaydet</button><button class="btn alt" id="testApi">Test Et</button></div><div class="hint" id="apiMsg"></div></div>
+<div class="card"><b>Güvenlik</b><p class="hint">Yönetici tokenini bu sayfaya veya GitHub'a koyma. Token yalnızca giriş isteğinde gönderilir; sunucu oturum üretir.</p></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'');
+let API=localStorage.getItem('oznur_api')||'';
+let SESSION=sessionStorage.getItem('oznur_admin')||'';
+function apiUrl(p){return API.replace(/\/$/,'')+p}
+async function api(p,opt={}){
+  opt.headers=Object.assign({},opt.headers||{});
+  if(SESSION)opt.headers.Authorization='Bearer '+SESSION;
+  const r=await fetch(apiUrl(p),opt);
+  let d;try{d=await r.json()}catch(e){throw new Error('Sunucu yanıtı geçersiz')}
+  if(!r.ok||d.success===false)throw new Error(d.error?.message||('HTTP '+r.status));
+  return d;
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.t));
+  if(b.dataset.t==='titan')loadTitan(); if(b.dataset.t==='admin'&&SESSION)loadAdmin();
+});
+async function status(){
+  try{const h=await api('/api/health');$('st').textContent='SUNUCU AÇIK';$('st').className='badge on';}
+  catch(e){$('st').textContent='BACKEND KAPALI';$('st').className='badge off';}
+}
+async function send(){
+  const text=$('prompt').value.trim();if(!text)return;
+  add('user',text);$('prompt').value='';$('send').disabled=true;
+  const wait=add('ai','Üretiliyor…');
+  try{const d=await api('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    wait.textContent=d.content;wait.nextSibling.textContent='model: '+d.model+' · doğrulama: '+d.verification.status;
+  }catch(e){wait.textContent='Hata: '+e.message;}
+  finally{$('send').disabled=false;}
+}
+function add(role,text){
+  const w=document.createElement('div');w.className='msg '+role;w.textContent=text;
+  const meta=document.createElement('div');meta.className='meta';w.appendChild(meta);
+  $('msgs').appendChild(w);$('msgs').scrollTop=$('msgs').scrollHeight;return w;
+}
+$('send').onclick=send;$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}};
+$('clear').onclick=()=>$('msgs').innerHTML='';
+async function loadTitan(){
+  try{const d=await api('/api/titan/status');
+    if(!d.configured){$('tbadge').textContent='MODEL YOK';$('tbadge').className='badge off';$('tout').textContent=d.message||'';return;}
+    $('tbadge').textContent='HAZIR';$('tbadge').className='badge on';
+    $('tparam').textContent=Number(d.parameters).toLocaleString('tr-TR');$('tstep').textContent=d.steps;$('tvocab').textContent=d.vocab_size;$('tctx').textContent=d.block_size+' token';
+    $('thist').innerHTML=d.history.map(x=>`<div class="item"><span>Adım ${x.step}</span><span>train ${x.train_loss} · val ${x.val_loss}</span></div>`).join('');
+  }catch(e){$('tbadge').textContent='BAĞLANTI YOK';$('tbadge').className='badge off';}
+}
+$('tgen').onclick=async()=>{
+  const p=$('tprompt').value.trim();if(!p)return;$('tout').textContent='Üretiliyor…';
+  try{const d=await api('/api/titan/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p,max_new_tokens:32,temperature:0.8})});
+    $('tout').textContent=d.output+'\n\n— '+d.latency_ms+' ms · '+d.model;
+  }catch(e){$('tout').textContent='Hata: '+e.message;}
+};
+$('loginBtn').onclick=async()=>{
+  $('lerr').textContent='';
+  try{const d=await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:$('token').value.trim()})});
+    SESSION=d.session;sessionStorage.setItem('oznur_admin',SESSION);showPanel();loadAdmin();
+  }catch(e){$('lerr').textContent=e.message;}
+};
+function showPanel(){$('login').classList.add('hidden');$('panel').classList.remove('hidden');}
+async function loadAdmin(){
+  showPanel();
+  try{const d=await api('/api/admin/dashboard');const x=d.dashboard;
+    $('duptime').textContent=Math.floor(x.uptime_s)+'s';$('dengines').textContent=x.engines;$('dckpt').textContent=x.titan?.configured?'VAR':'YOK';$('dstep').textContent=x.titan?.steps??'—';
+  }catch(e){if(/Yetkisiz/.test(e.message)){SESSION='';sessionStorage.removeItem('oznur_admin');$('login').classList.remove('hidden');$('panel').classList.add('hidden');}}
+  try{const d=await api('/api/admin/logs');$('logs').innerHTML=(d.logs||[]).slice().reverse().map(l=>`<div class="item"><span>${new Date(l.ts*1000).toLocaleTimeString('tr-TR')} · ${esc(l.action)}</span><span class="${l.status==='OK'?'ok':'no'}">${esc(l.status)}</span></div>`).join('')||'<div class="hint">Kayıt yok.</div>';}catch(e){}
+  try{const d=await api('/api/admin/system');$('system').textContent=JSON.stringify(d.system,null,2);}catch(e){$('system').textContent=e.message;}
+}
+$('refresh').onclick=loadAdmin;
+$('api').value=API;
+$('saveApi').onclick=()=>{API=$('api').value.trim().replace(/\/$/,'');localStorage.setItem('oznur_api',API);$('apiMsg').textContent='Kaydedildi.';status();};
+$('testApi').onclick=async()=>{try{const h=await api('/api/health');$('apiMsg').textContent='Bağlantı OK · '+JSON.stringify(h);}catch(e){$('apiMsg').textContent='Hata: '+e.message;}};
+if(SESSION)showPanel();
+status();setInterval(status,30000);
+</script>
+</html>
