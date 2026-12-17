@@ -1,0 +1,91 @@
+{
+  "steps": 8000,
+  "vocab_size": 426,
+  "parameters": 907648,
+  "train_tokens": 5983039,
+  "val_tokens": 239258,
+  "best_val_loss": 2.6456,
+  "history": [
+    {
+      "step": 500,
+      "train_loss": 3.9315,
+      "val_loss": 4.0166
+    },
+    {
+      "step": 1000,
+      "train_loss": 3.5547,
+      "val_loss": 3.5983
+    },
+    {
+      "step": 1500,
+      "train_loss": 3.3882,
+      "val_loss": 3.3925
+    },
+    {
+      "step": 2000,
+      "train_loss": 3.3924,
+      "val_loss": 3.2396
+    },
+    {
+      "step": 2500,
+      "train_loss": 2.7951,
+      "val_loss": 3.1671
+    },
+    {
+      "step": 3000,
+      "train_loss": 2.8742,
+      "val_loss": 3.0542
+    },
+    {
+      "step": 3500,
+      "train_loss": 2.2294,
+      "val_loss": 2.9936
+    },
+    {
+      "step": 4000,
+      "train_loss": 2.5709,
+      "val_loss": 2.9274
+    },
+    {
+      "step": 4500,
+      "train_loss": 3.1692,
+      "val_loss": 2.8724
+    },
+    {
+      "step": 5000,
+      "train_loss": 3.2851,
+      "val_loss": 2.8075
+    },
+    {
+      "step": 5500,
+      "train_loss": 2.6305,
+      "val_loss": 2.798
+    },
+    {
+      "step": 6000,
+      "train_loss": 2.9643,
+      "val_loss": 2.7583
+    },
+    {
+      "step": 6500,
+      "train_loss": 2.6687,
+      "val_loss": 2.7383
+    },
+    {
+      "step": 7000,
+      "train_loss": 2.6885,
+      "val_loss": 2.6887
+    },
+    {
+      "step": 7500,
+      "train_loss": 2.6086,
+      "val_loss": 2.6972
+    },
+    {
+      "step": 8000,
+      "train_loss": 3.3084,
+      "val_loss": 2.6456
+    }
+  ],
+  "note": "Turkce corpus; deneysel, genel amacli degil."
+}
