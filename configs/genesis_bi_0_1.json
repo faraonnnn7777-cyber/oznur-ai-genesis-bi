@@ -1,0 +1,15 @@
+{
+  "model": "GENESIS-BI 0.1",
+  "vocab_size": 8192,
+  "d_model": 128,
+  "n_heads": 4,
+  "n_layers": 4,
+  "ff_dim": 384,
+  "max_seq": 256,
+  "activation": "SwiGLU",
+  "normalization": "RMSNorm",
+  "positional": "RoPE",
+  "tie_embeddings": true,
+  "precision": "FP32",
+  "parameters": 1901696
+}

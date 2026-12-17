@@ -1,0 +1,71 @@
+{
+  "model": "GENESIS-BPE-v1",
+  "step": 400,
+  "block": 16,
+  "d_model": 48,
+  "n_heads": 4,
+  "n_layers": 2,
+  "vocab_size": 426,
+  "batch": 2,
+  "accum": 8,
+  "base_lr": 0.0003,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 6.5945,
+      "val_loss": 6.515,
+      "lr": 3e-05
+    },
+    {
+      "step": 50,
+      "train_loss": 3.9755,
+      "val_loss": 6.0823,
+      "lr": 0.000296
+    },
+    {
+      "step": 100,
+      "train_loss": 2.2593,
+      "val_loss": 6.166,
+      "lr": 0.000272
+    },
+    {
+      "step": 150,
+      "train_loss": 1.4337,
+      "val_loss": 6.256,
+      "lr": 0.000229
+    },
+    {
+      "step": 200,
+      "train_loss": 1.0285,
+      "val_loss": 6.315,
+      "lr": 0.000176
+    },
+    {
+      "step": 250,
+      "train_loss": 0.7989,
+      "val_loss": 6.3558,
+      "lr": 0.000121
+    },
+    {
+      "step": 300,
+      "train_loss": 0.697,
+      "val_loss": 6.3616,
+      "lr": 7.4e-05
+    },
+    {
+      "step": 350,
+      "train_loss": 0.664,
+      "val_loss": 6.3705,
+      "lr": 4.1e-05
+    },
+    {
+      "step": 400,
+      "train_loss": 0.6116,
+      "val_loss": 6.3795,
+      "lr": 3e-05
+    }
+  ],
+  "elapsed_s": 8.037,
+  "train_blocks": 24,
+  "val_blocks": 8
+}

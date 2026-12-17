@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "dataset_version": "v1",
+  "content_hash": "216b8ce578cbd8d3049d754986603e440d264f6024ba1afe23b8261e6c0a2aae",
+  "created_at": 1797470996.071201,
+  "train_docs": 24,
+  "val_docs": 6,
+  "statistics": {
+    "documents": 30,
+    "characters": 1393,
+    "tokens": 204,
+    "unique_tokens": 147,
+    "avg_chars": 46.43,
+    "languages": {
+      "tr": 30
+    }
+  },
+  "sources": [
+    "project-original-corpus"
+  ],
+  "licenses": [
+    "project-owned"
+  ],
+  "files": {
+    "train": "train.jsonl",
+    "val": "val.jsonl"
+  },
+  "extra": {
+    "source_file": "data/corpus.txt",
+    "source_sha256": "d4024f7b463498bc32f31914d649a8f2879ad187f00c6af96adcde6982b22b46",
+    "pipeline": {
+      "min_chars": 10,
+      "val_ratio": 0.2,
+      "deduplicate": true,
+      "language": "tr"
+    },
+    "tokenizer": {
+      "type": "word-level",
+      "vocab_size": 127
+    },
+    "note": "Proje tarafindan yazilmis gercek Turkce corpus."
+  }
+}

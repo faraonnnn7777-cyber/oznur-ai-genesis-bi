@@ -1,0 +1,56 @@
+{
+  "step": 310,
+  "vocab_size": 151,
+  "d_model": 24,
+  "n_heads": 2,
+  "n_layers": 1,
+  "block_size": 12,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 5.602,
+      "val_loss": 5.2113
+    },
+    {
+      "step": 50,
+      "train_loss": 1.5072,
+      "val_loss": 4.7438
+    },
+    {
+      "step": 100,
+      "train_loss": 0.5763,
+      "val_loss": 4.9214
+    },
+    {
+      "step": 150,
+      "train_loss": 0.3527,
+      "val_loss": 5.7679
+    },
+    {
+      "step": 200,
+      "train_loss": 0.0961,
+      "val_loss": 6.3104
+    },
+    {
+      "step": 250,
+      "train_loss": 0.0312,
+      "val_loss": 6.6464
+    },
+    {
+      "step": 300,
+      "train_loss": 0.027,
+      "val_loss": 6.6057
+    },
+    {
+      "step": 305,
+      "train_loss": 0.0611,
+      "val_loss": 6.5829
+    },
+    {
+      "step": 310,
+      "train_loss": 0.0531,
+      "val_loss": 7.0739
+    }
+  ],
+  "elapsed_s": 0.02
+}

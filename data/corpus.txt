@@ -1,0 +1,30 @@
+Öznur yapay zekâ sistemleri üzerinde çalışır .
+Yapay zekâ matematik ve bilgisayar bilimini birleştirir .
+Bir dil modeli metindeki örüntüleri öğrenir .
+Transformer mimarisi dikkat mekanizması kullanır .
+Dikkat mekanizması kelimeler arasındaki ilişkiyi bulur .
+Model eğitimi sırasında kayıp değeri azalır .
+Küçük modeller telefon üzerinde çalışabilir .
+NumPy ile matris işlemleri hızlı yapılır .
+Matematik problemleri adım adım çözülür .
+Faktöriyel bir sayının çarpımıdır .
+Asal sayı yalnızca kendisine ve bire bölünür .
+EBOB iki sayıyı bölen en büyük sayıdır .
+Matris determinantı kare matrisler için hesaplanır .
+Doğrulama sonucu güvenilir hale getirir .
+Her hesaplama bağımsız olarak kontrol edilir .
+Bellek yönetimi model boyutuna bağlıdır .
+Eğitim verisi temiz ve düzenli olmalıdır .
+Model ağırlıkları checkpoint dosyasında saklanır .
+Eğitim yarıda kalırsa checkpoint ile devam edilir .
+Çıkarım motoru metni tokenlara ayırır .
+Sıcaklık değeri üretimin çeşitliliğini belirler .
+Toplam olasılık yöntemi adayları sınırlar .
+Türkçe karakterler tokenizer içinde desteklenir .
+Kod blokları kopyalanabilir ve okunabilir olmalıdır .
+Sistem gerçek verilerle çalışır ve sahte sonuç üretmez .
+Her başarı test sonucuyla kanıtlanır .
+Android cihazlar sınırlı bellek ve işlem gücüne sahiptir .
+Termux ortamında Python kodu çalıştırılabilir .
+GitHub sürüm kontrolü ve iş birliği sağlar .
+Küçük adımlarla büyük sistemler geliştirilir .
